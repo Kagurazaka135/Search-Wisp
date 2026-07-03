@@ -1,0 +1,5 @@
+api_key.txt
+.env
+search_logs/
+__pycache__/
+*.pyc
