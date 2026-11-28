@@ -11,7 +11,7 @@ Question → LLM splits into keywords → searches one by one → evaluates each
 - **Streaming incremental search**: search one keyword, evaluate quality, add new angles on the fly — no batch round-trips that look like hangs
 - **Multi-backend fallback**: Bing (direct in China) → DuckDuckGo → Serper → SearXNG, each retries 3× before skipping
 - **Date injection**: system prompt includes current date, so "yesterday" / "this week" queries get accurate keywords
-- **Fulltext fetching**: grabs page content for deeper summarization (enabled by default)
+- **Fulltext fetching**: grabs page content for deeper summarization (off by default — CLI needs `--fetch`, interactive mode asks y/N, capped at 5 pages per run)
 - **Clean output**: intermediate LLM calls are silent, only search counts + final streaming summary shown
 
 ## Usage
@@ -61,7 +61,7 @@ Edit the top of `search_oracle.py`:
 - **流式增量搜索**：搜一个评一个补一个，不会像批量轮次那样看着像卡死
 - **多后端降级**：Bing（国内直连）→ DuckDuckGo → Serper → SearXNG，每个挂掉前重试 3 次
 - **日期注入**：system prompt 里带上当前日期，"昨天""本周"之类的问题能拆出正确关键词
-- **正文抓取**：拉网页全文做深度摘要（默认开启）
+- **正文抓取**：拉网页全文做深度摘要（默认关闭：命令行需加 `--fetch`，交互模式会询问，每轮最多抓 5 页）
 - **输出清洁**：中间 LLM 调用静默，只显示搜索计数 + 最终流式汇总
 
 ## 用法
