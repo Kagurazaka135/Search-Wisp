@@ -3,3 +3,5 @@ api_key.txt
 search_logs/
 __pycache__/
 *.pyc
+.doc/
+解剖台/
